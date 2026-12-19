@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lokaler Passwortgenerator und TOTP-2FA-Generator.">
+  <title>Generator &amp; 2FA – Sicherheit im Internet</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Sicherheit im Internet</a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <a href="index.html">Präsentation</a>
+      <a href="test.html">Test-Webseite</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker">Lokale Demo-Werkzeuge</p>
+      <h1>Generator &amp; 2FA</h1>
+      <p class="lead">Erzeuge sichere Passwörter und berechne echte TOTP-Codes direkt in deinem Browser.</p>
+    </section>
+
+    <div class="notice warning">
+      <strong>Nur für lokale Tests:</strong> Die Seiten senden keine Daten an einen Server. Geheime Schlüssel und erzeugte Passwörter bleiben in dieser Seite.
+    </div>
+
+    <div class="grid two" style="margin-top: 1.5rem;">
+      <section class="card" id="passwortgenerator">
+        <p class="eyebrow">Passwortgenerator</p>
+        <h2>Sicheres Passwort erzeugen</h2>
+        <div class="field">
+          <label class="label" for="password-length">Länge</label>
+          <input id="password-length" type="number" min="4" max="64" value="16">
+        </div>
+        <div class="grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+          <label class="checkbox"><input id="include-uppercase" type="checkbox" checked> Großbuchstaben</label>
+          <label class="checkbox"><input id="include-lowercase" type="checkbox" checked> Kleinbuchstaben</label>
+          <label class="checkbox"><input id="include-digits" type="checkbox" checked> Ziffern</label>
+          <label class="checkbox"><input id="include-special" type="checkbox" checked> Sonderzeichen</label>
+        </div>
+        <div class="actions">
+          <button id="generate-password" class="primary" type="button">Passwort erzeugen</button>
+          <button id="copy-password" class="secondary" type="button">Kopieren</button>
+        </div>
+        <label class="label" for="password-output" style="margin-top: 1rem;">Erzeugtes Passwort</label>
+        <input id="password-output" type="text" readonly aria-label="Erzeugtes Passwort">
+        <p id="password-status" class="status" role="status"></p>
+      </section>
+
+      <section class="card" id="2fa">
+        <p class="eyebrow">TOTP-2FA-App</p>
+        <h2>2FA-Code berechnen</h2>
+        <div class="field">
+          <label class="label" for="totp-secret">Geheimer Base32-Schlüssel</label>
+          <input id="totp-secret" type="text" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="actions">
+          <button id="generate-secret" class="secondary" type="button">Neuen Schlüssel erzeugen</button>
+          <button id="copy-secret" class="secondary" type="button">Schlüssel kopieren</button>
+        </div>
+        <div class="grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1rem;">
+          <div class="field">
+            <label class="label" for="totp-issuer">Aussteller</label>
+            <input id="totp-issuer" type="text" value="Sicherheit Demo">
+          </div>
+          <div class="field">
+            <label class="label" for="totp-account">Konto</label>
+            <input id="totp-account" type="text" value="demo">
+          </div>
+        </div>
+        <p class="label">Aktueller Code</p>
+        <output id="totp-code" class="code large">------</output>
+        <p id="totp-countdown" class="muted"></p>
+        <div class="field" style="margin-top: 1rem;">
+          <label class="label" for="totp-otpauth">otpauth-Link für Authenticator-Apps</label>
+          <input id="totp-otpauth" type="text" readonly>
+        </div>
+        <div class="actions">
+          <button id="copy-otpauth" class="secondary" type="button">Link kopieren</button>
+        </div>
+        <p id="totp-status" class="status" role="status"></p>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top: 1.5rem;">
+      <h2>So verbindest du einen Authenticator</h2>
+      <ol>
+        <li>Öffne eine Authenticator-App auf deinem Smartphone.</li>
+        <li>Wähle das Hinzufügen eines Kontos und scanne einen QR-Code oder gib den Schlüssel manuell ein.</li>
+        <li>Verwende hier den <code>otpauth://</code>-Link oder den Base32-Schlüssel.</li>
+        <li>Der Code in dieser Demo und in der Authenticator-App muss übereinstimmen.</li>
+      </ol>
+      <p class="muted small">Diese Demo erzeugt keinen QR-Code. Der standardkonforme otpauth-Link funktioniert mit den üblichen Authenticator-Apps.</p>
+    </section>
+  </main>
+
+  <footer class="footer">Lokale Demo · keine echten Zugänge · keine Netzwerkübertragung</footer>
+  <script src="assets/crypto.js"></script>
+  <script src="assets/demo.js"></script>
+</body>
+</html>

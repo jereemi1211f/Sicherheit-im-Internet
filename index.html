@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interaktive Präsentation zu Passwörtern, 2FA, Phishing, SIM-Swapping und Malware.">
+  <title>Sicherheit im Internet – Präsentation</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Sicherheit im Internet</a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <a href="demo.html">Generator &amp; 2FA</a>
+      <a href="test.html">Test-Webseite</a>
+    </nav>
+  </header>
+
+  <main class="presentation-main">
+    <section class="slide active" data-title="Titel">
+      <p class="kicker">Interaktive Präsentation</p>
+      <h1>Sicherheit im Internet</h1>
+      <p class="lead">Passwörter, Zwei-Faktor-Authentifizierung, Phishing, SIM-Swapping und Malware – verständlich erklärt und mit lokalen Demo-Werkzeugen.</p>
+      <div class="actions">
+        <a class="button primary" href="demo.html">Demo-Werkzeuge öffnen</a>
+        <a class="button" href="test.html">Test-Webseite öffnen</a>
+      </div>
+      <p class="muted small">Navigation: Pfeiltasten, Leertaste oder die Buttons unten.</p>
+    </section>
+
+    <section class="slide" data-title="Ziele">
+      <p class="eyebrow">01 · Übersicht</p>
+      <h2>Was diese Präsentation vermittelt</h2>
+      <ul>
+        <li>Warum ein einzelnes Passwort nicht für alle Konten verwendet werden sollte.</li>
+        <li>Wie Passwortmanager, Passwortgenerator und 2FA zusammenarbeiten.</li>
+        <li>Wie Phishing-Mails und Echtzeit-Angriffe erkannt werden.</li>
+        <li>Was SIM-Swapping ist und wie man sich davor schützt.</li>
+        <li>Welche Malwarearten es gibt und über welche Wege sie auf Geräte kommen.</li>
+      </ul>
+      <div class="notice">Alle Demo-Funktionen laufen lokal im Browser. Es werden keine echten Zugangsdaten an einen Server übertragen.</div>
+    </section>
+
+    <section class="slide" data-title="Passwörter">
+      <p class="eyebrow">02 · Passwörter</p>
+      <h2>Passwörter und Passwortmanager</h2>
+      <ul>
+        <li>Jedes Konto braucht ein eigenes, langes Passwort.</li>
+        <li>Passwortwiederverwendung ermöglicht einen Domino-Effekt nach einem Datenleck.</li>
+        <li>Ein Passwortmanager speichert Zugangsdaten und hilft bei der Erkennung falscher Domains.</li>
+        <li>Wichtig sind außerdem Updates, Backups und ein zweiter Faktor.</li>
+      </ul>
+      <p class="muted">Ein Passwortmanager ist ein Werkzeug – kein Freifahrtschein für unsichere Seiten.</p>
+    </section>
+
+    <section class="slide" data-title="Passwortgenerator">
+      <p class="eyebrow">03 · Demo</p>
+      <h2>Ein echter Passwortgenerator</h2>
+      <ul>
+        <li>Einstellbare Länge und Zeichenarten.</li>
+        <li>Kryptografisch sicherer Zufall über die Browser-API.</li>
+        <li>Keine Speicherung und keine Übertragung des erzeugten Passworts.</li>
+        <li>Danach im Passwortmanager ablegen.</li>
+      </ul>
+      <div class="actions"><a class="button primary" href="demo.html#passwortgenerator">Zum Passwortgenerator</a></div>
+    </section>
+
+    <section class="slide" data-title="2FA Grundlagen">
+      <p class="eyebrow">04 · Zwei-Faktor-Authentifizierung</p>
+      <h2>Was 2FA leistet – und was nicht</h2>
+      <ul>
+        <li><strong>Wissen:</strong> Passwort oder PIN.</li>
+        <li><strong>Besitz:</strong> Smartphone, Authenticator oder Sicherheitsschlüssel.</li>
+        <li><strong>Eigenschaft:</strong> Fingerabdruck oder Gesicht.</li>
+      </ul>
+      <p>2FA macht gestohlene Passwörter weniger nützlich. Bei Echtzeit-Phishing kann ein Angreifer den Code aber weiterhin in Echtzeit abgreifen.</p>
+    </section>
+
+    <section class="slide" data-title="2FA Methoden">
+      <p class="eyebrow">05 · Methoden</p>
+      <h2>Authenticator, SMS, Passkeys und Schlüssel</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Methode</th><th>Stärke</th><th>Beachte</th></tr></thead>
+          <tbody>
+            <tr><td>Authenticator-App (TOTP)</td><td>Gut für den Alltag</td><td>Geheimen Schlüssel sicher verwahren</td></tr>
+            <tr><td>SMS-2FA</td><td>Besser als nichts</td><td>SIM-Swapping und SIM-Tausch-Angriffe</td></tr>
+            <tr><td>Passkeys / Sicherheitsschlüssel</td><td>Sehr phishing-resistent</td><td>Kompatibilität und Backup prüfen</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Eigene 2FA App">
+      <p class="eyebrow">06 · Demo</p>
+      <h2>Eine eigene TOTP-2FA-App</h2>
+      <ul>
+        <li>Base32-Schlüssel importieren oder neu erzeugen.</li>
+        <li>TOTP nach RFC 6238 mit HMAC-SHA-1.</li>
+        <li>6-stelliger Code und 30-Sekunden-Intervall.</li>
+        <li><code>otpauth://</code>-Link zum Übernehmen in einen Authenticator.</li>
+      </ul>
+      <div class="actions"><a class="button primary" href="demo.html#2fa">Zur 2FA-App</a></div>
+    </section>
+
+    <section class="slide" data-title="Test Webseite">
+      <p class="eyebrow">07 · Demo</p>
+      <h2>Test-Webseite mit Account und 2FA</h2>
+      <ul>
+        <li>Lokaler Demo-Account mit Passwort-Hash statt Klartext-Passwort.</li>
+        <li>TOTP-Schlüssel einrichten und Code prüfen.</li>
+        <li>Login mit Passwort und anschließendem 2FA-Code.</li>
+        <li>Nur für Tests – keine Produktion und keine echten Zugangsdaten.</li>
+      </ul>
+      <div class="actions"><a class="button primary" href="test.html">Test-Webseite öffnen</a></div>
+    </section>
+
+    <section class="slide" data-title="Phishing Mails">
+      <p class="eyebrow">08 · Phishing</p>
+      <h2>Phishing-Mails untersuchen</h2>
+      <ol>
+        <li>Absenderadresse und angezeigtes Datum prüfen.</li>
+        <li>Linkziel anzeigen lassen; Domain genau lesen.</li>
+        <li>Auf Dringlichkeit, Drohungen und unerwartete Anhänge achten.</li>
+        <li>Nicht über den verdächtigen Link prüfen, sondern über die offizielle Seite oder App.</li>
+      </ol>
+      <div class="notice warning">Ein gültiges HTTPS-Zertifikat allein beweist nicht, dass eine Seite seriös ist.</div>
+    </section>
+
+    <section class="slide" data-title="Echtzeit Phishing">
+      <p class="eyebrow">09 · Angriffsablauf</p>
+      <h2>Phishing mit direkter Weiterleitung des 2FA-Codes</h2>
+      <div class="flow">
+        <div class="flow-step"><strong>1.</strong> Das Opfer öffnet eine gefälschte Login-Seite.</div>
+        <div class="flow-step"><strong>2.</strong> Der Angreifer leitet Passwort und Login in Echtzeit an den echten Dienst weiter.</div>
+        <div class="flow-step"><strong>3.</strong> Der echte Dienst erstellt einen 2FA-Code.</div>
+        <div class="flow-step"><strong>4.</strong> Der Angreifer fordert den Code direkt beim Opfer an.</div>
+        <div class="flow-step"><strong>5.</strong> Das Opfer gibt ihn ein; die Sitzung kann übernommen werden.</div>
+      </div>
+      <p class="muted">Diese Präsentation zeigt den Ablauf nur erklärend. Es werden keine Zugangsdaten abgefangen.</p>
+    </section>
+
+    <section class="slide" data-title="Phishing Schutz">
+      <p class="eyebrow">10 · Schutz</p>
+      <h2>So schützt du dich vor Phishing</h2>
+      <ul>
+        <li>Login bevorzugt über ein Lesezeichen oder die offizielle App öffnen.</li>
+        <li>Niemals 2FA-Codes an unerwartete Seiten oder Personen weitergeben.</li>
+        <li>Domain, Absender und Kontext genau prüfen.</li>
+        <li>Passkeys oder phishing-resistente Sicherheitsschlüssel verwenden, wenn verfügbar.</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-title="SIM Swapping">
+      <p class="eyebrow">11 · SIM-Swapping</p>
+      <h2>Was ist SIM-Swapping?</h2>
+      <p>Bei einem SIM-Swap bringt ein Angreifer den Provider dazu, die Rufnummer auf eine fremde SIM-Karte zu übertragen. Dadurch können SMS und Anrufe auf seine Kontrolle gelangen.</p>
+      <ul>
+        <li>Warnsignale: plötzlicher Empfangsverlust oder unerwartete Provider-Meldungen.</li>
+        <li>Schutz: Carrier-PIN, Kontobenachrichtigungen und möglichst App-2FA oder Passkeys.</li>
+        <li>Bei Verdacht: Provider und wichtige Konten sofort kontaktieren.</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-title="Malware Arten">
+      <p class="eyebrow">12 · Malware</p>
+      <h2>Virusarten und andere Schadprogramme</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Art</th><th>Typisches Verhalten</th></tr></thead>
+          <tbody>
+            <tr><td>Virus</td><td>Haftet an Dateien und verbreitet sich bei deren Ausführung.</td></tr>
+            <tr><td>Wurm</td><td>Verbreitet sich selbstständig über Netzwerke.</td></tr>
+            <tr><td>Trojaner</td><td>Tarnt sich als nützliches Programm.</td></tr>
+            <tr><td>Ransomware</td><td>Verschlüsselt Daten und erpresst das Opfer.</td></tr>
+            <tr><td>Spyware / Keylogger</td><td>Sammelt Informationen oder Tastatureingaben.</td></tr>
+            <tr><td>Rootkit / Bot</td><td>Versteckt sich oder wird ferngesteuert.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Infektionswege">
+      <p class="eyebrow">13 · Infektionswege</p>
+      <h2>Wie kommt Malware auf ein Gerät?</h2>
+      <ul>
+        <li>Downloads aus unsicheren Quellen, Cracks und Keygens.</li>
+        <li>Infizierte E-Mail-Anhänge oder präparierte USB-Sticks.</li>
+        <li>Drive-by-Downloads, Malvertising und gefälschte Updates.</li>
+        <li>Unsichere Browser-Erweiterungen und Dateifreigaben.</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-title="Sichere Downloads">
+      <p class="eyebrow">14 · Downloads</p>
+      <h2>Worauf bei sicheren Quellen achten?</h2>
+      <ul>
+        <li>Offizielle Hersteller-Webseiten oder vertrauenswürdige App Stores.</li>
+        <li>Signaturen und Prüfsummen vergleichen.</li>
+        <li>Keine inoffiziellen „Premium“- oder Crack-Versionen.</li>
+        <li>System und Programme aktuell halten; Backups erstellen.</li>
+      </ul>
+      <div class="notice">Eine bekannte Marke im Download-Namen ist kein Beweis für Echtheit.</div>
+    </section>
+
+    <section class="slide" data-title="Notfall">
+      <p class="eyebrow">15 · Notfall</p>
+      <h2>Was im Verdachtsfall tun?</h2>
+      <ul>
+        <li><strong>Phishing:</strong> Nicht weiter interagieren; Konto über den offiziellen Weg prüfen.</li>
+        <li><strong>SIM-Swap:</strong> Provider und wichtige Konten kontaktieren; Sitzungen und 2FA-Methoden prüfen.</li>
+        <li><strong>Malware:</strong> Gerät vom Netzwerk trennen und vertrauenswürdige Hilfe nutzen.</li>
+        <li>Daten aus sicheren Backups wiederherstellen.</li>
+      </ul>
+    </section>
+
+    <section class="slide" data-title="Quiz">
+      <p class="eyebrow">16 · Wissenstest</p>
+      <h2>Kurz nachgedacht</h2>
+      <ol>
+        <li>Welcher Code wird beim Echtzeit-Phishing weitergeleitet?</li>
+        <li>Warum ist SMS-2FA nicht vollständig sicher?</li>
+        <li>Was ist der Unterschied zwischen Virus, Wurm und Trojaner?</li>
+        <li>Wie erkennst du eine sichere Downloadquelle?</li>
+      </ol>
+      <p class="muted">Antworten: 2FA-Code · SIM-Swapping · selbstständige Verbreitung vs. Tarnung · offizielle Quelle und Prüfsumme.</p>
+    </section>
+
+    <section class="slide" data-title="Zusammenfassung">
+      <p class="eyebrow">17 · Fazit</p>
+      <h2>Mehrere Schutzschichten kombinieren</h2>
+      <ul>
+        <li>Eindeutige Passwörter mit Passwortmanager.</li>
+        <li>2FA oder besser Passkeys und Sicherheitsschlüssel.</li>
+        <li>Phishing-Merkmale erkennen und Links kritisch prüfen.</li>
+        <li>Updates, sichere Downloads und Backups nicht vernachlässigen.</li>
+      </ul>
+      <div class="actions">
+        <a class="button primary" href="demo.html">Generator &amp; 2FA ausprobieren</a>
+        <a class="button" href="test.html">Test-Account einrichten</a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="slide-nav" aria-label="Foliennavigation">
+    <button type="button" data-previous>← Zurück</button>
+    <span class="counter" data-counter>1 / 18</span>
+    <button type="button" class="primary" data-next>Weiter →</button>
+  </nav>
+
+  <script src="assets/presentation.js"></script>
+</body>
+</html>
