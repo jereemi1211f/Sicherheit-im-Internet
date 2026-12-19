@@ -8,6 +8,22 @@
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4M11 19h2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-sim" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 3v6h6V3M9 15h6v6"/></symbol>
+    <symbol id="i-bug" viewBox="0 0 24 24"><path d="M8 8a4 4 0 0 1 8 0v8a4 4 0 0 1-8 0zM4 10h4M16 10h4M4 15h4M16 15h4M9 4L7 2M15 4l2-2M12 8v12"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L2 21h20zM12 9v5M12 17v.1"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M10 12l-4 5M14 12l4 5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  </svg>
+
+  <div class="presentation-progress" aria-hidden="true"><span data-progress></span></div>
+
   <header class="site-header">
     <a class="brand" href="index.html">Sicherheit im Internet</a>
     <nav class="site-nav" aria-label="Hauptnavigation">
@@ -18,226 +34,355 @@
 
   <main class="presentation-main">
     <section class="slide active" data-title="Titel">
-      <p class="kicker">Interaktive Präsentation</p>
-      <h1>Sicherheit im Internet</h1>
-      <p class="lead">Passwörter, Zwei-Faktor-Authentifizierung, Phishing, SIM-Swapping und Malware – verständlich erklärt und mit lokalen Demo-Werkzeugen.</p>
-      <div class="actions">
-        <a class="button primary" href="demo.html">Demo-Werkzeuge öffnen</a>
-        <a class="button" href="test.html">Test-Webseite öffnen</a>
+      <div class="cover-layout">
+        <div>
+          <p class="kicker reveal">Interaktive Präsentation · 2026</p>
+          <h1 class="reveal">Sicherheit<br><span style="color: var(--blue)">im Internet</span></h1>
+          <p class="lead reveal">Passwörter, 2FA, Phishing, SIM-Swapping und Malware – als klare Bildreise durch die größten Kontorisiken.</p>
+          <div class="actions reveal">
+            <a class="button primary" href="demo.html">Demo-Werkzeuge öffnen</a>
+            <a class="button" href="test.html">Test-Webseite öffnen</a>
+          </div>
+          <p class="muted small reveal">Navigation mit Pfeiltasten, Leertaste oder den Buttons unten.</p>
+        </div>
+        <div class="cover-art reveal"><img src="assets/cover-art.svg" alt="Geometrische Illustration eines Schutzschilds mit Vorhängeschloss"></div>
       </div>
-      <p class="muted small">Navigation: Pfeiltasten, Leertaste oder die Buttons unten.</p>
     </section>
 
-    <section class="slide" data-title="Ziele">
-      <p class="eyebrow">01 · Übersicht</p>
-      <h2>Was diese Präsentation vermittelt</h2>
-      <ul>
-        <li>Warum ein einzelnes Passwort nicht für alle Konten verwendet werden sollte.</li>
-        <li>Wie Passwortmanager, Passwortgenerator und 2FA zusammenarbeiten.</li>
-        <li>Wie Phishing-Mails und Echtzeit-Angriffe erkannt werden.</li>
-        <li>Was SIM-Swapping ist und wie man sich davor schützt.</li>
-        <li>Welche Malwarearten es gibt und über welche Wege sie auf Geräte kommen.</li>
-      </ul>
-      <div class="notice">Alle Demo-Funktionen laufen lokal im Browser. Es werden keine echten Zugangsdaten an einen Server übertragen.</div>
+    <section class="slide dark" data-title="Einstieg">
+      <div class="slide-grid">
+        <div>
+          <p class="eyebrow reveal">01 · Einstieg</p>
+          <h2 class="reveal">Nicht mehr nur ein Passwort.</h2>
+          <p class="lead reveal">Gute Kontosicherheit ist ein System aus mehreren Schutzschichten – nicht ein einzelnes Trickwort.</p>
+          <div class="metric-row reveal">
+            <div class="metric"><strong>3</strong><span>Schutzschichten</span></div>
+            <div class="metric"><strong>18</strong><span>Folien</span></div>
+            <div class="metric"><strong>100 %</strong><span>lokale Demos</span></div>
+          </div>
+        </div>
+        <div class="visual-panel orange reveal">
+          <span class="panel-label">Das Grundprinzip</span>
+          <svg class="icon large" aria-hidden="true"><use href="#i-shield"></use></svg>
+          <p class="statement" style="margin-top: 1.5rem">Erkennen.<br>Verifizieren.<br>Schützen.</p>
+        </div>
+      </div>
     </section>
 
     <section class="slide" data-title="Passwörter">
-      <p class="eyebrow">02 · Passwörter</p>
-      <h2>Passwörter und Passwortmanager</h2>
-      <ul>
-        <li>Jedes Konto braucht ein eigenes, langes Passwort.</li>
-        <li>Passwortwiederverwendung ermöglicht einen Domino-Effekt nach einem Datenleck.</li>
-        <li>Ein Passwortmanager speichert Zugangsdaten und hilft bei der Erkennung falscher Domains.</li>
-        <li>Wichtig sind außerdem Updates, Backups und ein zweiter Faktor.</li>
-      </ul>
-      <p class="muted">Ein Passwortmanager ist ein Werkzeug – kein Freifahrtschein für unsichere Seiten.</p>
+      <div class="slide-grid">
+        <div>
+          <p class="eyebrow reveal">02 · Passwörter</p>
+          <h2 class="reveal">Ein Passwortmanager macht den Unterschied.</h2>
+          <ul class="reveal">
+            <li>Jedes Konto braucht ein eigenes, langes Passwort.</li>
+            <li>Passwortwiederverwendung ermöglicht einen Domino-Effekt nach einem Datenleck.</li>
+            <li>Ein Passwortmanager hilft bei eindeutigen Zugangsdaten und falschen Domains.</li>
+          </ul>
+          <div class="notice reveal"><strong>Merksatz:</strong> Ein Passwortmanager ist Werkzeug, kein Freifahrtschein.</div>
+        </div>
+        <div class="visual-panel reveal">
+          <span class="panel-label">Password vault / lokal</span>
+          <div class="browser-mock">
+            <div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-address">vault.local</span></div>
+            <div class="browser-body">
+              <p class="small muted">Gekaufte Konten</p>
+              <div class="fake-field"></div><div class="fake-field"></div><div class="fake-field"></div>
+              <div class="fake-button"></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="slide" data-title="Passwortgenerator">
-      <p class="eyebrow">03 · Demo</p>
-      <h2>Ein echter Passwortgenerator</h2>
-      <ul>
-        <li>Einstellbare Länge und Zeichenarten.</li>
-        <li>Kryptografisch sicherer Zufall über die Browser-API.</li>
-        <li>Keine Speicherung und keine Übertragung des erzeugten Passworts.</li>
-        <li>Danach im Passwortmanager ablegen.</li>
-      </ul>
-      <div class="actions"><a class="button primary" href="demo.html#passwortgenerator">Zum Passwortgenerator</a></div>
+    <section class="slide tint-orange" data-title="Passwortgenerator">
+      <div class="slide-grid reverse">
+        <div>
+          <p class="eyebrow reveal">03 · Demo</p>
+          <h2 class="reveal">Zufall, der wirklich zufällig ist.</h2>
+          <ul class="reveal">
+            <li>Einstellbare Länge und Zeichenarten.</li>
+            <li>Kryptografisch sicherer Zufall über die Browser-API.</li>
+            <li>Keine Speicherung und keine Übertragung des Passworts.</li>
+          </ul>
+          <div class="actions reveal"><a class="button primary" href="demo.html#passwortgenerator">Generator öffnen</a></div>
+        </div>
+        <div class="visual-panel orange reveal">
+          <span class="panel-label">Random / cryptographic</span>
+          <div class="big-index">A7!</div>
+          <p class="statement" style="font-size: 2rem">Länge · Zeichen<br>Zufall · Kopie</p>
+          <svg class="icon large" aria-hidden="true"><use href="#i-key"></use></svg>
+        </div>
+      </div>
     </section>
 
-    <section class="slide" data-title="2FA Grundlagen">
-      <p class="eyebrow">04 · Zwei-Faktor-Authentifizierung</p>
-      <h2>Was 2FA leistet – und was nicht</h2>
-      <ul>
-        <li><strong>Wissen:</strong> Passwort oder PIN.</li>
-        <li><strong>Besitz:</strong> Smartphone, Authenticator oder Sicherheitsschlüssel.</li>
-        <li><strong>Eigenschaft:</strong> Fingerabdruck oder Gesicht.</li>
-      </ul>
-      <p>2FA macht gestohlene Passwörter weniger nützlich. Bei Echtzeit-Phishing kann ein Angreifer den Code aber weiterhin in Echtzeit abgreifen.</p>
+    <section class="slide dark" data-title="2FA Grundlagen">
+      <div class="slide-grid">
+        <div>
+          <p class="eyebrow reveal">04 · Zwei-Faktor-Authentifizierung</p>
+          <h2 class="reveal">Ein zweiter Schlüssel für dein Konto.</h2>
+          <ul class="reveal">
+            <li><strong>Wissen:</strong> Passwort oder PIN.</li>
+            <li><strong>Besitz:</strong> Smartphone, Authenticator oder Sicherheitsschlüssel.</li>
+            <li><strong>Eigenschaft:</strong> Fingerabdruck oder Gesicht.</li>
+          </ul>
+          <p class="lead reveal">2FA macht gestohlene Passwörter weniger nützlich – aber nicht unverwundbar.</p>
+        </div>
+        <div class="phone-mock reveal">
+          <div class="phone-notch"></div>
+          <p class="small muted">Dein Authenticator</p>
+          <div class="phone-code">482 901</div>
+          <div class="phone-meta"><span>Sicherheit Demo</span><span>29 s</span></div>
+        </div>
+      </div>
     </section>
 
-    <section class="slide" data-title="2FA Methoden">
-      <p class="eyebrow">05 · Methoden</p>
-      <h2>Authenticator, SMS, Passkeys und Schlüssel</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Methode</th><th>Stärke</th><th>Beachte</th></tr></thead>
-          <tbody>
-            <tr><td>Authenticator-App (TOTP)</td><td>Gut für den Alltag</td><td>Geheimen Schlüssel sicher verwahren</td></tr>
-            <tr><td>SMS-2FA</td><td>Besser als nichts</td><td>SIM-Swapping und SIM-Tausch-Angriffe</td></tr>
-            <tr><td>Passkeys / Sicherheitsschlüssel</td><td>Sehr phishing-resistent</td><td>Kompatibilität und Backup prüfen</td></tr>
-          </tbody>
-        </table>
+    <section class="slide tint-blue" data-title="2FA Methoden">
+      <div>
+        <p class="eyebrow reveal">05 · Methoden</p>
+        <h2 class="reveal">Authenticator, SMS, Passkeys – oder beides?</h2>
+        <div class="grid two" style="margin-top: 2rem">
+          <div class="card reveal"><svg class="icon large" aria-hidden="true"><use href="#i-phone"></use></svg><h3>Authenticator-App</h3><p>TOTP-Codes ohne SMS. Gut für den Alltag; den geheimen Schlüssel sichern.</p></div>
+          <div class="card reveal"><svg class="icon large" aria-hidden="true"><use href="#i-sim"></use></svg><h3>SMS-2FA</h3><p>Besser als nichts, aber anfällig für SIM-Swapping und Provider-Tricks.</p></div>
+          <div class="card reveal"><svg class="icon large" aria-hidden="true"><use href="#i-shield"></use></svg><h3>Passkeys &amp; Schlüssel</h3><p>Sehr phishing-resistent, wenn der Dienst sie unterstützt.</p></div>
+          <div class="card reveal"><svg class="icon large" aria-hidden="true"><use href="#i-lock"></use></svg><h3>Backup planen</h3><p>Backup-Codes und Wiederherstellung vorher festlegen.</p></div>
+        </div>
       </div>
     </section>
 
     <section class="slide" data-title="Eigene 2FA App">
-      <p class="eyebrow">06 · Demo</p>
-      <h2>Eine eigene TOTP-2FA-App</h2>
-      <ul>
-        <li>Base32-Schlüssel importieren oder neu erzeugen.</li>
-        <li>TOTP nach RFC 6238 mit HMAC-SHA-1.</li>
-        <li>6-stelliger Code und 30-Sekunden-Intervall.</li>
-        <li><code>otpauth://</code>-Link zum Übernehmen in einen Authenticator.</li>
-      </ul>
-      <div class="actions"><a class="button primary" href="demo.html#2fa">Zur 2FA-App</a></div>
+      <div class="slide-grid reverse">
+        <div>
+          <p class="eyebrow reveal">06 · Demo</p>
+          <h2 class="reveal">Die eigene TOTP-2FA-App.</h2>
+          <ul class="reveal">
+            <li>Base32-Schlüssel importieren oder neu erzeugen.</li>
+            <li>TOTP nach RFC 6238 mit HMAC-SHA-1.</li>
+            <li>6-stelliger Code und 30-Sekunden-Intervall.</li>
+            <li><code>otpauth://</code>-Link für gängige Authenticator-Apps.</li>
+          </ul>
+          <div class="actions reveal"><a class="button primary" href="demo.html#2fa">2FA-App öffnen</a></div>
+        </div>
+        <div class="visual-panel blue reveal">
+          <span class="panel-label">RFC 6238 / TOTP</span>
+          <div class="big-index" style="color: var(--mint)">30s</div>
+          <p class="statement" style="font-size: 2.2rem">Secret → HMAC<br>→ 6 Ziffern</p>
+          <svg class="icon large" aria-hidden="true"><use href="#i-key"></use></svg>
+        </div>
+      </div>
     </section>
 
     <section class="slide" data-title="Test Webseite">
-      <p class="eyebrow">07 · Demo</p>
-      <h2>Test-Webseite mit Account und 2FA</h2>
-      <ul>
-        <li>Lokaler Demo-Account mit Passwort-Hash statt Klartext-Passwort.</li>
-        <li>TOTP-Schlüssel einrichten und Code prüfen.</li>
-        <li>Login mit Passwort und anschließendem 2FA-Code.</li>
-        <li>Nur für Tests – keine Produktion und keine echten Zugangsdaten.</li>
-      </ul>
-      <div class="actions"><a class="button primary" href="test.html">Test-Webseite öffnen</a></div>
-    </section>
-
-    <section class="slide" data-title="Phishing Mails">
-      <p class="eyebrow">08 · Phishing</p>
-      <h2>Phishing-Mails untersuchen</h2>
-      <ol>
-        <li>Absenderadresse und angezeigtes Datum prüfen.</li>
-        <li>Linkziel anzeigen lassen; Domain genau lesen.</li>
-        <li>Auf Dringlichkeit, Drohungen und unerwartete Anhänge achten.</li>
-        <li>Nicht über den verdächtigen Link prüfen, sondern über die offizielle Seite oder App.</li>
-      </ol>
-      <div class="notice warning">Ein gültiges HTTPS-Zertifikat allein beweist nicht, dass eine Seite seriös ist.</div>
-    </section>
-
-    <section class="slide" data-title="Echtzeit Phishing">
-      <p class="eyebrow">09 · Angriffsablauf</p>
-      <h2>Phishing mit direkter Weiterleitung des 2FA-Codes</h2>
-      <div class="flow">
-        <div class="flow-step"><strong>1.</strong> Das Opfer öffnet eine gefälschte Login-Seite.</div>
-        <div class="flow-step"><strong>2.</strong> Der Angreifer leitet Passwort und Login in Echtzeit an den echten Dienst weiter.</div>
-        <div class="flow-step"><strong>3.</strong> Der echte Dienst erstellt einen 2FA-Code.</div>
-        <div class="flow-step"><strong>4.</strong> Der Angreifer fordert den Code direkt beim Opfer an.</div>
-        <div class="flow-step"><strong>5.</strong> Das Opfer gibt ihn ein; die Sitzung kann übernommen werden.</div>
+      <div class="slide-grid">
+        <div>
+          <p class="eyebrow reveal">07 · Demo</p>
+          <h2 class="reveal">Account anlegen. 2FA verbinden. Login testen.</h2>
+          <ul class="reveal">
+            <li>Lokaler Demo-Account mit Passwort-Hash statt Klartext-Passwort.</li>
+            <li>TOTP-Schlüssel einrichten und Code prüfen.</li>
+            <li>Login mit Passwort und anschließendem 2FA-Code.</li>
+          </ul>
+          <div class="notice warning reveal"><strong>Nur für Tests:</strong> Keine echten Zugangsdaten verwenden.</div>
+          <div class="actions reveal"><a class="button primary" href="test.html">Test-Webseite öffnen</a></div>
+        </div>
+        <div class="browser-mock reveal">
+          <div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-address">demo.local/login</span></div>
+          <div class="browser-body">
+            <p class="eyebrow">Schritt 2 von 2</p>
+            <h3>2FA-Code</h3>
+            <div class="fake-field"></div>
+            <div class="fake-button"></div>
+          </div>
+        </div>
       </div>
-      <p class="muted">Diese Präsentation zeigt den Ablauf nur erklärend. Es werden keine Zugangsdaten abgefangen.</p>
+    </section>
+
+    <section class="slide tint-orange" data-title="Phishing Mails">
+      <div class="slide-grid reverse">
+        <div>
+          <p class="eyebrow reveal">08 · Phishing</p>
+          <h2 class="reveal">Die Mail genau unter die Lupe nehmen.</h2>
+          <ol class="reveal">
+            <li>Absenderadresse und Kontext prüfen.</li>
+            <li>Linkziel anzeigen lassen; Domain genau lesen.</li>
+            <li>Auf Dringlichkeit, Drohungen und unerwartete Anhänge achten.</li>
+            <li>Über die offizielle Seite oder App nachprüfen.</li>
+          </ol>
+        </div>
+        <div class="email-mock reveal">
+          <div class="email-head"><strong>Rechnung heute bezahlen!</strong><span>05:12</span></div>
+          <p class="small">Sehr geehrter Kunde, Ihr Konto wurde gesperrt. Bitte sofort bestätigen.</p>
+          <span class="email-flag">Dringlichkeit</span><span class="email-flag">Fremde Domain</span><span class="email-flag">Link prüfen</span>
+          <svg class="icon large" aria-hidden="true" style="color: var(--danger)"><use href="#i-eye"></use></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide dark" data-title="Echtzeit Phishing">
+      <div class="slide-grid">
+        <div>
+          <p class="eyebrow reveal">09 · Angriffsablauf</p>
+          <h2 class="reveal">Phishing mit direkter Code-Weiterleitung.</h2>
+          <p class="lead reveal">Beim Echtzeit-Phishing leitet ein Angreifer Login und 2FA-Code in Echtzeit weiter.</p>
+          <div class="notice danger reveal"><strong>Wichtig:</strong> Diese Folie erklärt den Ablauf nur. Es werden keine Daten abgefangen.</div>
+        </div>
+        <div class="flow-diagram reveal">
+          <div class="flow-node"><strong>01</strong> Gefälschte Login-Seite</div>
+          <div class="flow-node"><strong>02</strong> Passwort wird weitergeleitet</div>
+          <div class="flow-node"><strong>03</strong> Echter Dienst erstellt 2FA-Code</div>
+          <div class="flow-node"><strong>04</strong> Code wird direkt abgefragt</div>
+          <div class="flow-node"><strong>05</strong> Sitzung kann übernommen werden</div>
+        </div>
+      </div>
     </section>
 
     <section class="slide" data-title="Phishing Schutz">
-      <p class="eyebrow">10 · Schutz</p>
-      <h2>So schützt du dich vor Phishing</h2>
-      <ul>
-        <li>Login bevorzugt über ein Lesezeichen oder die offizielle App öffnen.</li>
-        <li>Niemals 2FA-Codes an unerwartete Seiten oder Personen weitergeben.</li>
-        <li>Domain, Absender und Kontext genau prüfen.</li>
-        <li>Passkeys oder phishing-resistente Sicherheitsschlüssel verwenden, wenn verfügbar.</li>
-      </ul>
-    </section>
-
-    <section class="slide" data-title="SIM Swapping">
-      <p class="eyebrow">11 · SIM-Swapping</p>
-      <h2>Was ist SIM-Swapping?</h2>
-      <p>Bei einem SIM-Swap bringt ein Angreifer den Provider dazu, die Rufnummer auf eine fremde SIM-Karte zu übertragen. Dadurch können SMS und Anrufe auf seine Kontrolle gelangen.</p>
-      <ul>
-        <li>Warnsignale: plötzlicher Empfangsverlust oder unerwartete Provider-Meldungen.</li>
-        <li>Schutz: Carrier-PIN, Kontobenachrichtigungen und möglichst App-2FA oder Passkeys.</li>
-        <li>Bei Verdacht: Provider und wichtige Konten sofort kontaktieren.</li>
-      </ul>
-    </section>
-
-    <section class="slide" data-title="Malware Arten">
-      <p class="eyebrow">12 · Malware</p>
-      <h2>Virusarten und andere Schadprogramme</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Art</th><th>Typisches Verhalten</th></tr></thead>
-          <tbody>
-            <tr><td>Virus</td><td>Haftet an Dateien und verbreitet sich bei deren Ausführung.</td></tr>
-            <tr><td>Wurm</td><td>Verbreitet sich selbstständig über Netzwerke.</td></tr>
-            <tr><td>Trojaner</td><td>Tarnt sich als nützliches Programm.</td></tr>
-            <tr><td>Ransomware</td><td>Verschlüsselt Daten und erpresst das Opfer.</td></tr>
-            <tr><td>Spyware / Keylogger</td><td>Sammelt Informationen oder Tastatureingaben.</td></tr>
-            <tr><td>Rootkit / Bot</td><td>Versteckt sich oder wird ferngesteuert.</td></tr>
-          </tbody>
-        </table>
+      <div class="slide-grid reverse">
+        <div>
+          <p class="eyebrow reveal">10 · Schutz</p>
+          <h2 class="reveal">Domain prüfen. Code nicht weitergeben.</h2>
+          <ul class="checklist reveal">
+            <li>Login über Lesezeichen oder offizielle App öffnen.</li>
+            <li>Niemals 2FA-Codes an unerwartete Seiten oder Personen weitergeben.</li>
+            <li>Domain, Absender und Kontext genau prüfen.</li>
+            <li>Passkeys oder Sicherheitsschlüssel bevorzugen.</li>
+          </ul>
+        </div>
+        <div class="visual-panel mint reveal">
+          <span class="panel-label">Phishing-resistent</span>
+          <svg class="icon large" aria-hidden="true"><use href="#i-shield"></use></svg>
+          <p class="statement" style="margin-top: 1.5rem">Prüfen statt<br>vertrauen.</p>
+        </div>
       </div>
     </section>
 
-    <section class="slide" data-title="Infektionswege">
-      <p class="eyebrow">13 · Infektionswege</p>
-      <h2>Wie kommt Malware auf ein Gerät?</h2>
-      <ul>
-        <li>Downloads aus unsicheren Quellen, Cracks und Keygens.</li>
-        <li>Infizierte E-Mail-Anhänge oder präparierte USB-Sticks.</li>
-        <li>Drive-by-Downloads, Malvertising und gefälschte Updates.</li>
-        <li>Unsichere Browser-Erweiterungen und Dateifreigaben.</li>
-      </ul>
+    <section class="slide tint-orange" data-title="SIM Swapping">
+      <div class="slide-grid">
+        <div>
+          <p class="eyebrow reveal">11 · SIM-Swapping</p>
+          <h2 class="reveal">Wenn die SIM-Karte das Ziel wird.</h2>
+          <p class="lead reveal">Bei einem SIM-Swap überträgt der Provider die Rufnummer auf eine fremde SIM-Karte. SMS und Anrufe können so in fremde Hände gelangen.</p>
+          <ul class="reveal">
+            <li>Warnsignale: plötzlicher Empfangsverlust oder Provider-Meldungen.</li>
+            <li>Schutz: Carrier-PIN, Kontobenachrichtigungen, App-2FA oder Passkeys.</li>
+          </ul>
+        </div>
+        <div class="visual-panel orange reveal">
+          <span class="panel-label">SIM / transfer</span>
+          <svg class="icon large" aria-hidden="true"><use href="#i-sim"></use></svg>
+          <div class="big-index" style="margin-top: 1.5rem">SIM</div>
+          <p class="statement" style="font-size: 2rem">Rufnummer<br>umleiten</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Malware Arten">
+      <div>
+        <p class="eyebrow reveal">12 · Malware</p>
+        <h2 class="reveal">Nicht jede Schadsoftware sieht gleich aus.</h2>
+        <div class="malware-grid reveal">
+          <div class="malware-item"><svg class="icon" aria-hidden="true"><use href="#i-bug"></use></svg><strong>Virus</strong><span>Haftet an Dateien.</span></div>
+          <div class="malware-item"><svg class="icon" aria-hidden="true"><use href="#i-network"></use></svg><strong>Wurm</strong><span>Verbreitet sich selbst.</span></div>
+          <div class="malware-item"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg><strong>Trojaner</strong><span>Tarnt sich als nützlich.</span></div>
+          <div class="malware-item"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg><strong>Ransomware</strong><span>Verschlüsselt und erpresst.</span></div>
+          <div class="malware-item"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><strong>Spyware</strong><span>Sammelt Informationen.</span></div>
+          <div class="malware-item"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><strong>Rootkit / Bot</strong><span>Versteckt oder ferngesteuert.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide dark" data-title="Infektionswege">
+      <div class="slide-grid reverse">
+        <div>
+          <p class="eyebrow reveal">13 · Infektionswege</p>
+          <h2 class="reveal">Malware kommt selten aus dem Nichts.</h2>
+          <ul class="reveal">
+            <li>Downloads aus unsicheren Quellen, Cracks und Keygens.</li>
+            <li>Infizierte Anhänge oder präparierte USB-Sticks.</li>
+            <li>Drive-by-Downloads, Malvertising und gefälschte Updates.</li>
+            <li>Unsichere Browser-Erweiterungen und Dateifreigaben.</li>
+          </ul>
+        </div>
+        <div class="flow-diagram reveal">
+          <div class="flow-node"><strong>Quelle</strong> unsicherer Download</div>
+          <div class="flow-node"><strong>Öffnen</strong> Datei oder Link</div>
+          <div class="flow-node"><strong>Ausführung</strong> Schadcode startet</div>
+          <div class="flow-node"><strong>Wirkung</strong> Daten oder System kompromittiert</div>
+        </div>
+      </div>
     </section>
 
     <section class="slide" data-title="Sichere Downloads">
-      <p class="eyebrow">14 · Downloads</p>
-      <h2>Worauf bei sicheren Quellen achten?</h2>
-      <ul>
-        <li>Offizielle Hersteller-Webseiten oder vertrauenswürdige App Stores.</li>
-        <li>Signaturen und Prüfsummen vergleichen.</li>
-        <li>Keine inoffiziellen „Premium“- oder Crack-Versionen.</li>
-        <li>System und Programme aktuell halten; Backups erstellen.</li>
-      </ul>
-      <div class="notice">Eine bekannte Marke im Download-Namen ist kein Beweis für Echtheit.</div>
+      <div class="slide-grid">
+        <div>
+          <p class="eyebrow reveal">14 · Downloads</p>
+          <h2 class="reveal">Offizielle Quelle ist der Anfang.</h2>
+          <ul class="checklist reveal">
+            <li>Hersteller-Webseite oder vertrauenswürdiger App Store.</li>
+            <li>Signaturen und Prüfsummen vergleichen.</li>
+            <li>Keine inoffiziellen Cracks oder „Premium“-Versionen.</li>
+            <li>Updates und Backups nicht vernachlässigen.</li>
+          </ul>
+          <div class="notice reveal"><strong>Merksatz:</strong> Ein bekannter Markenname im Download ist kein Echtheitsbeweis.</div>
+        </div>
+        <div class="visual-panel blue reveal">
+          <span class="panel-label">Verified source</span>
+          <svg class="icon large" aria-hidden="true"><use href="#i-download"></use></svg>
+          <div class="big-index" style="color: var(--mint)">SHA</div>
+          <p class="statement" style="font-size: 2rem">Prüfsumme<br>vergleichen</p>
+        </div>
+      </div>
     </section>
 
-    <section class="slide" data-title="Notfall">
-      <p class="eyebrow">15 · Notfall</p>
-      <h2>Was im Verdachtsfall tun?</h2>
-      <ul>
-        <li><strong>Phishing:</strong> Nicht weiter interagieren; Konto über den offiziellen Weg prüfen.</li>
-        <li><strong>SIM-Swap:</strong> Provider und wichtige Konten kontaktieren; Sitzungen und 2FA-Methoden prüfen.</li>
-        <li><strong>Malware:</strong> Gerät vom Netzwerk trennen und vertrauenswürdige Hilfe nutzen.</li>
-        <li>Daten aus sicheren Backups wiederherstellen.</li>
-      </ul>
+    <section class="slide tint-orange" data-title="Notfall">
+      <div>
+        <p class="eyebrow reveal">15 · Notfall</p>
+        <h2 class="reveal">Im Verdachtsfall schnell handeln.</h2>
+        <div class="grid two" style="margin-top: 2rem">
+          <div class="card reveal"><svg class="icon large" aria-hidden="true"><use href="#i-mail"></use></svg><h3>Phishing</h3><p>Nicht weiter interagieren. Konto über den offiziellen Weg prüfen.</p></div>
+          <div class="card reveal"><svg class="icon large" aria-hidden="true"><use href="#i-sim"></use></svg><h3>SIM-Swap</h3><p>Provider und wichtige Konten kontaktieren. Sitzungen und 2FA prüfen.</p></div>
+          <div class="card reveal"><svg class="icon large" aria-hidden="true"><use href="#i-bug"></use></svg><h3>Malware</h3><p>Gerät vom Netzwerk trennen und vertrauenswürdige Hilfe nutzen.</p></div>
+          <div class="card reveal"><svg class="icon large" aria-hidden="true"><use href="#i-download"></use></svg><h3>Backup</h3><p>Daten aus sicheren Backups wiederherstellen.</p></div>
+        </div>
+      </div>
     </section>
 
     <section class="slide" data-title="Quiz">
-      <p class="eyebrow">16 · Wissenstest</p>
-      <h2>Kurz nachgedacht</h2>
-      <ol>
-        <li>Welcher Code wird beim Echtzeit-Phishing weitergeleitet?</li>
-        <li>Warum ist SMS-2FA nicht vollständig sicher?</li>
-        <li>Was ist der Unterschied zwischen Virus, Wurm und Trojaner?</li>
-        <li>Wie erkennst du eine sichere Downloadquelle?</li>
-      </ol>
-      <p class="muted">Antworten: 2FA-Code · SIM-Swapping · selbstständige Verbreitung vs. Tarnung · offizielle Quelle und Prüfsumme.</p>
+      <div class="slide-grid reverse">
+        <div>
+          <p class="eyebrow reveal">16 · Wissenstest</p>
+          <h2 class="reveal">Vier Fragen zum Mitdenken.</h2>
+          <ol class="reveal">
+            <li><span class="quiz-number">1</span>Welcher Code wird beim Echtzeit-Phishing weitergeleitet?</li>
+            <li><span class="quiz-number">2</span>Warum ist SMS-2FA nicht vollständig sicher?</li>
+            <li><span class="quiz-number">3</span>Was unterscheidet Virus, Wurm und Trojaner?</li>
+            <li><span class="quiz-number">4</span>Wie erkennst du eine sichere Downloadquelle?</li>
+          </ol>
+        </div>
+        <div class="visual-panel orange reveal">
+          <span class="panel-label">Antworten</span>
+          <p class="statement">2FA-Code.<br>SIM-Swap.<br>Verhalten.<br>Quelle.</p>
+        </div>
+      </div>
     </section>
 
-    <section class="slide" data-title="Zusammenfassung">
-      <p class="eyebrow">17 · Fazit</p>
-      <h2>Mehrere Schutzschichten kombinieren</h2>
-      <ul>
-        <li>Eindeutige Passwörter mit Passwortmanager.</li>
-        <li>2FA oder besser Passkeys und Sicherheitsschlüssel.</li>
-        <li>Phishing-Merkmale erkennen und Links kritisch prüfen.</li>
-        <li>Updates, sichere Downloads und Backups nicht vernachlässigen.</li>
-      </ul>
-      <div class="actions">
-        <a class="button primary" href="demo.html">Generator &amp; 2FA ausprobieren</a>
-        <a class="button" href="test.html">Test-Account einrichten</a>
+    <section class="slide dark" data-title="Zusammenfassung">
+      <div class="cover-layout">
+        <div>
+          <p class="eyebrow reveal">17 · Fazit</p>
+          <h2 class="reveal">Mehrere Schutzschichten. Ein sichereres System.</h2>
+          <ul class="reveal">
+            <li>Eindeutige Passwörter mit Passwortmanager.</li>
+            <li>2FA oder besser Passkeys und Sicherheitsschlüssel.</li>
+            <li>Phishing-Merkmale erkennen und Links kritisch prüfen.</li>
+            <li>Updates, sichere Downloads und Backups nicht vernachlässigen.</li>
+          </ul>
+          <div class="actions reveal">
+            <a class="button orange" href="demo.html">Generator &amp; 2FA ausprobieren</a>
+            <a class="button" href="test.html">Test-Account einrichten</a>
+          </div>
+        </div>
+        <div class="cover-art reveal"><img src="assets/cover-art.svg" alt="Schutzschild und Vorhängeschloss"></div>
       </div>
     </section>
   </main>

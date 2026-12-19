@@ -4,9 +4,10 @@ Interaktive, deutschsprachige Präsentation und lokale Demo-Werkzeuge zu Kontosi
 
 ## Enthalten
 
-- `index.html`: 18 Folien zu Passwörtern, Passwortmanagern, 2FA, Phishing, Echtzeit-Code-Weiterleitung, SIM-Swapping, Malware und sicheren Downloads.
+- `index.html`: 18 Folien mit eigenem Vektor-Artwork, Animationen und redaktionellem Layout zu Passwörtern, 2FA, Phishing, SIM-Swapping, Malware und sicheren Downloads.
 - `demo.html`: Passwortgenerator mit kryptografisch sicherem Zufall und TOTP-2FA-Generator nach RFC 6238.
 - `test.html`: lokale Test-Webseite mit Demo-Account, Passwort-Hash, TOTP-Einrichtung und Login mit 2FA-Code.
+- `assets/cover-art.svg`: eigenes Vektor-Artwork für Titel- und Abschlussfolie.
 - `assets/crypto.js`: gemeinsame Base32-, SHA-1-, HMAC-SHA-1-, SHA-256-, TOTP- und Generator-Logik ohne externe Abhängigkeiten.
 - `tests/crypto.test.js`: Tests gegen die RFC-6238-Testvektoren sowie Hash-, Passwort- und Generator-Tests.
 
