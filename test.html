@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lokale Test-Webseite mit Demo-Account und TOTP-2FA.">
+  <title>Test-Webseite – Sicherheit im Internet</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Sicherheit im Internet</a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <a href="index.html">Präsentation</a>
+      <a href="demo.html">Generator &amp; 2FA</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker">Lokale Test-Webseite</p>
+      <h1>Account mit 2FA</h1>
+      <p class="lead">Lege einen Demo-Account an, verbinde einen TOTP-Authenticator und teste den Login mit Passwort und Code.</p>
+    </section>
+
+    <div class="notice danger">
+      <strong>Wichtig:</strong> Dies ist keine echte Anmeldeseite. Verwende keine Passwörter oder Zugangsdaten von anderen Diensten. Accounts werden nur lokal in diesem Browser gespeichert.
+    </div>
+
+    <div class="grid two" style="margin-top: 1.5rem;">
+      <section class="card">
+        <p class="eyebrow">Neu registrieren</p>
+        <h2>Demo-Account anlegen</h2>
+        <form id="register-form">
+          <div class="field">
+            <label class="label" for="register-username">Benutzername</label>
+            <input id="register-username" name="username" type="text" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label class="label" for="register-password">Test-Passwort (mind. 12 Zeichen)</label>
+            <input id="register-password" name="password" type="password" autocomplete="new-password" required>
+          </div>
+          <button class="primary" type="submit">Account anlegen</button>
+        </form>
+        <p id="register-status" class="status" role="status"></p>
+      </section>
+
+      <section class="card">
+        <p class="eyebrow">Vorhanden?</p>
+        <h2>Mit Passwort anmelden</h2>
+        <form id="login-form">
+          <div class="field">
+            <label class="label" for="login-username">Benutzername</label>
+            <input id="login-username" name="username" type="text" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label class="label" for="login-password">Passwort</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="primary" type="submit">Passwort prüfen</button>
+        </form>
+        <p id="login-status" class="status" role="status"></p>
+        <p id="login-success" class="status" role="status"></p>
+      </section>
+    </div>
+
+    <section id="setup-panel" class="card hidden" style="margin-top: 1.5rem;">
+      <p class="eyebrow">Schritt 2 · 2FA einrichten</p>
+      <h2>TOTP für <span id="setup-username"></span> verbinden</h2>
+      <p class="muted">Öffne die <a href="demo.html#2fa">2FA-App</a> oder einen anderen Authenticator und übertrage den Schlüssel.</p>
+      <p class="label">Geheimer Base32-Schlüssel</p>
+      <code id="setup-secret" class="secret"></code>
+      <div class="field" style="margin-top: 1rem;">
+        <label class="label" for="setup-otpauth">otpauth-Link</label>
+        <input id="setup-otpauth" type="text" readonly>
+      </div>
+      <form id="setup-form">
+        <div class="field">
+          <label class="label" for="setup-code">Aktuellen 2FA-Code aus der App</label>
+          <input id="setup-code" type="text" inputmode="numeric" autocomplete="one-time-code" required>
+        </div>
+        <div class="actions">
+          <button class="primary" type="submit">2FA aktivieren</button>
+          <button id="skip-setup" class="secondary" type="button">Später einrichten</button>
+        </div>
+      </form>
+      <p id="setup-status" class="status" role="status"></p>
+    </section>
+
+    <section id="otp-panel" class="card hidden" style="margin-top: 1.5rem;">
+      <p class="eyebrow">Schritt 2 · Login</p>
+      <h2>2FA-Code für <span id="otp-username"></span></h2>
+      <form id="otp-form">
+        <div class="field">
+          <label class="label" for="otp-code">Aktueller 2FA-Code</label>
+          <input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" required>
+        </div>
+        <button class="primary" type="submit">Login abschließen</button>
+      </form>
+      <p id="otp-status" class="status" role="status"></p>
+    </section>
+
+    <section class="card" style="margin-top: 1.5rem;">
+      <h2>Demo zurücksetzen</h2>
+      <p class="muted">Löscht alle lokal gespeicherten Test-Accounts und deren 2FA-Einstellungen.</p>
+      <button id="reset-demo" class="secondary" type="button">Lokale Demo-Daten löschen</button>
+    </section>
+  </main>
+
+  <footer class="footer">Nur lokale Demo · keine Netzwerkübertragung · keine Produktion</footer>
+  <script src="assets/crypto.js"></script>
+  <script src="assets/test.js"></script>
+</body>
+</html>
